@@ -11,14 +11,14 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- Ajustado a JDK 24 que seleccionaste al crear el proyecto; si usas 17 o 21, cámbialo aquí -->
+        <!-- Para ajustar el JDK la version-->
         <maven.compiler.source>24</maven.compiler.source>
         <maven.compiler.target>24</maven.compiler.target>
         <javafx.version>21.0.2</javafx.version>
     </properties>
 
     <dependencies>
-        <!-- Dependencias JavaFX para la interfaz gráfica (MVC / FXML) -->
+        <!-- Dependencias (JavaFX) para la interfaz gráfica -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -30,7 +30,7 @@
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- Driver JDBC de Oracle Cloud (incluye soporte para Wallet) -->
+        <!-- Driver de Oracle Cloud (incluye soporte para Wallet,datos o credenciales) -->
         <dependency>
             <groupId>com.oracle.database.jdbc</groupId>
             <artifactId>ojdbc11-production</artifactId>
