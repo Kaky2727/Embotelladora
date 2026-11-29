@@ -6,7 +6,7 @@ public interface Gestionable<T, ID> {
     void eliminar(ID id) throws Exception;
 }
 
-/* En <T, ID>, las letras entre < > son comodines para decirle a la interfaz qué tipo de datos vas a usar después,
+/**En <T, ID>, las letras entre < > son comodines para decirle a la interfaz qué tipo de datos vas a usar después,
    sin tener que amarrarla a una sola clase desde el principio.
    es como una plantilla con dos espacios vacíos:
     T = el objeto o entidad que se va a manejar (por ejemplo, Producto o Cliente).
@@ -16,6 +16,5 @@ Ejemplo bien simple
 Si más adelante una clase implementa Gestionable<Producto, String>:
 registrar(T entidad) se convierte en registrar(Producto entidad)
 actualizar(T entidad) se convierte en actualizar(Producto entidad)
-eliminar(ID id) se convierte en eliminar(String id)
-**/
+eliminar(ID id) se convierte en eliminar(String id)**/
 

@@ -24,8 +24,8 @@ public interface GestionInventario {
 
 
 
-/** agregarStock(): suma unidades al inventario de un producto según su codigo (lanza ProductoNoEncontradoException si el codigo no existe)
+/*agregarStock(): suma unidades al inventario de un producto según su codigo (lanza ProductoNoEncontradoException si el codigo no existe)
  * descontarStock(): resta unidades del stock disponible y valida tanto que exista el producto como que haya stock suficiente (StockInsuficienteException)
  *consultarStock(): devuelve la cantidad actual en stock del producto solicitado
- *listarProductos(): retorna la lista completa de productos (List<Producto>)**/
+ *listarProductos(): retorna la lista completa de productos (List<Producto>)*/
 
