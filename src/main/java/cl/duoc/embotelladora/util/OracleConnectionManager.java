@@ -14,7 +14,7 @@ public final class OracleConnectionManager {
     // alias o nombre de conexion que aparece dentro del archivo tnsnames.ora de tu Wallet
     private static final String TNS_ALIAS = "secuela_high";
 
-    // url de Oracle de  ADMIN para indicar donde esta mi Wallet
+    // url de Oracle de ADMIN para indicar donde esta mi Wallet
     private static final String DB_URL = "jdbc:oracle:thin:@" + TNS_ALIAS + "?TNS_ADMIN=" + WALLET_PATH;
 
     // credenciales del usuario de OC/Datos privados para que otras partes del programa no puedan ver la clave ni el usuario
