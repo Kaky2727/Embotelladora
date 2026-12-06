@@ -17,8 +17,8 @@ public class DespachoDao {
     // Guarda un despacho nuevo junto con todos sus detalles dentro de UNA sola transacción.
     public void insertar(Despacho despacho) throws SQLException {
         String sqlDespacho = """
-            INSERT INTO DESPACHO (NUMERO_DESPACHO, FECHA, RUT_CLIENTE, ESTADO, TOTAL)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO DESPACHO (NUMERO_DESPACHO, FECHA, RUT_CLIENTE, ESTADO)
+            VALUES (?, ?, ?, ?)
         """;
         String sqlDetalle = """
             INSERT INTO DETALLE_DESPACHO (NUMERO_DESPACHO, CODIGO_PRODUCTO, CANTIDAD, PRECIO_UNITARIO)
@@ -37,7 +37,6 @@ public class DespachoDao {
                 psDesp.setDate(2, Date.valueOf(despacho.getFecha()));
                 psDesp.setString(3, despacho.getCliente().getRut());
                 psDesp.setString(4, despacho.getEstado().name());
-                psDesp.setDouble(5, despacho.calcularTotal());
                 psDesp.executeUpdate();
             }
 

@@ -14,7 +14,7 @@ public class ProductoDao {
     public void insertar(Producto p) throws SQLException {
         String sql = """
             INSERT INTO PRODUCTO (
-                CODIGO, NOMBRE, PRECIO_UNITARIO, STOCK, VOLUMEN_ML, TIPO_CATEGORIA,
+                CODIGO, NOMBRE, PRECIO_UNITARIO, STOCK, VOLUMEN_ML, TIPO_PRODUCTO,
                 NIVEL_GASIFICACION, SABOR, PORCENTAJE_FRUTA, CONTIENE_CONSERVANTES, TIPO_AGUA, ORIGEN
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """;
@@ -153,7 +153,7 @@ public class ProductoDao {
         double precio = rs.getDouble("PRECIO_UNITARIO");
         int stock = rs.getInt("STOCK");
         int volumen = rs.getInt("VOLUMEN_ML");
-        String categoria = rs.getString("TIPO_CATEGORIA");
+        String categoria = rs.getString("TIPO_PRODUCTO");
 
         return switch (categoria.toUpperCase()) {
             case "CARBONATADA" -> new BebidaCarbonatada(
