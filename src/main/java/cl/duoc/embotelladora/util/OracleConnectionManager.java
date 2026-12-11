@@ -9,7 +9,7 @@ import java.sql.SQLException;
 public final class OracleConnectionManager {
 
     // ruta de la ubicación exacta de tu Wallet en mi PC.
-    private static final String WALLET_PATH = "C:/Users/usuario/Desktop/Embotelladora/Sql/Wallet_Secuela";
+    private static final String WALLET_PATH = "C:/Users/VI-Alumno/Downloads/Embotelladora";
 
     // alias o nombre de conexion que aparece dentro del archivo tnsnames.ora de tu Wallet
     private static final String TNS_ALIAS = "secuela_high";

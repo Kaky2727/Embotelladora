@@ -95,17 +95,23 @@ public class MainControlador {
     @FXML
     public void onRegistrarProducto() {
         try {
-            String codigo = txtProdCodigo.getText();
-            String nombre = txtProdNombre.getText();
-            double precio = Double.parseDouble(txtProdPrecio.getText());
-            int stock = Integer.parseInt(txtProdStock.getText());
-            int volumen = Integer.parseInt(txtProdVolumen.getText());
+            String codigo = txtProdCodigo.getText().trim().toUpperCase();
+            String nombre = txtProdNombre.getText().trim();
+            double precio = Double.parseDouble(txtProdPrecio.getText().trim());
+            int stock = Integer.parseInt(txtProdStock.getText().trim());
+            int volumen = Integer.parseInt(txtProdVolumen.getText().trim());
             String cat = cmbCategoria.getValue();
 
-            Producto nuevo = switch (cat) {
+            if(cat == null){
+                mostrarAlerta(Alert.AlertType.WARNING,"Falta Categoria", "Selecciona una categoria de bebida");
+                return;
+            }
+
+            Producto nuevo = switch (cat.trim().toUpperCase()){
+
                 case "CARBONATADA" -> new BebidaCarbonatada(
                         codigo, nombre, precio, stock, volumen,
-                        Double.parseDouble(txtExtra1.getText()), txtExtra2.getText());
+                        Double.parseDouble(txtExtra1.getText().trim()), txtExtra2.getText().trim());
                 case "NATURAL" -> new BebidaNatural(
                         codigo, nombre, precio, stock, volumen,
                         Double.parseDouble(txtExtra1.getText()), Boolean.parseBoolean(txtExtra2.getText()));
