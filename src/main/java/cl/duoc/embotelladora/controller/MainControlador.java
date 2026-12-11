@@ -112,19 +112,32 @@ public class MainControlador {
                 case "CARBONATADA" -> new BebidaCarbonatada(
                         codigo, nombre, precio, stock, volumen,
                         Double.parseDouble(txtExtra1.getText().trim()), txtExtra2.getText().trim());
-                case "NATURAL" -> new BebidaNatural(
-                        codigo, nombre, precio, stock, volumen,
-                        Double.parseDouble(txtExtra1.getText()), Boolean.parseBoolean(txtExtra2.getText()));
+                case "NATURAL" ->{
+                    double porcentajeFruta = Double.parseDouble(txtExtra1.getText().trim());
+                    String extra2 = txtExtra2.getText().trim().toLowerCase();
+                    boolean conservantes;
+                    if (extra2.equals("true") || extra2.equals("si") || extra2.equals("sí")) {
+                        conservantes = false;
+                    } else{
+                        throw new IllegalArgumentException("En Dato Extra 2 escribe:  (si/no)");
+                    }
+                    yield new BebidaNatural(codigo, nombre, precio, stock, volumen, porcentajeFruta, conservantes);
+                }
                 default -> new AguaEmbotellada(
-                        codigo, nombre, precio, stock, volumen,
-                        txtExtra1.getText(), txtExtra2.getText());
+                        codigo, nombre, precio, stock, volumen,txtExtra1.getText().trim().toLowerCase(),
+                        txtExtra2.getText().trim());
+
             };
 
             productoService.registrar(nuevo);
             cargarProductos();
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Éxito", "Producto registrado en Oracle.");
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Éxito", "Producto registrado correctamente .");
+        } catch (NumberFormatException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de formato numerico",
+                    "Revisa Precio Base, Stock,Volumen y Dato Extra 1(si aplicara): deben ser numeros válidos " +
+                            "y no estar vacios");
         } catch (Exception e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al registrar producto", e.getMessage());
+           mostrarAlerta(Alert.AlertType.ERROR, "Error al registrar producto", e.getMessage());
         }
     }
 
