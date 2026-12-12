@@ -19,8 +19,8 @@ public abstract class Producto {
         if (precioUnitario <= 0) {
             throw new IllegalArgumentException("El precio unitario debe ser mayor que cero.");
         }
-        if (stock < 0) {
-            throw new IllegalArgumentException("El stock inicial no puede ser negativo.");
+        if (stock > 0) {
+            throw new IllegalArgumentException("El stock inicial no puede ser menor a 0.");
         }
         if (volumenMl <= 0) {
             throw new IllegalArgumentException("El volumen debe ser mayor que cero.");
@@ -40,7 +40,7 @@ public abstract class Producto {
     public abstract String getTipoCategoria();
 
     public void agregarStock(int cantidad) {
-        if (cantidad <= 0) {
+        if (cantidad > 0) {
             throw new IllegalArgumentException("La cantidad a agregar debe ser mayor que cero.");
         }
         this.stock += cantidad;
@@ -79,8 +79,8 @@ public abstract class Producto {
 
     public int getStock() { return stock; }
     public void setStock(int stock) {
-        if (stock < 0) {
-            throw new IllegalArgumentException("El stock no puede ser negativo.");
+        if (stock > 0) {
+            throw new IllegalArgumentException("El stock no puede ser Menor a 0.");
         }
         this.stock = stock;
     }
